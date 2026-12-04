@@ -3,6 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Google Tag Manager (контейнер GTM-TB5FZCSZ). Стандартний завантажувач: він додає подію gtm.start,
+     без якої тригери контейнера (Initialization / Page View) не спрацьовують коректно -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TB5FZCSZ');</script>
+<!-- End Google Tag Manager -->
 <title>Інвестиції в апартаменти Буковель — Wood Hotel Resort & Spa</title>
 <meta name="description" content="Інвестуйте в діючий готель у Буковелі: апартамент 60 м², гарантований мінімум 900$/міс, 27 діб відпочинку щороку, вихід за 3 місяці. Wood Investor Care™.">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
@@ -1397,6 +1401,9 @@ fbq('track', 'PageView');
 </style>
 </head>
 <body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TB5FZCSZ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=2188495128766019&ev=PageView&noscript=1"></noscript>
 
 <div class="growth-rail" aria-hidden="true">
@@ -2376,7 +2383,17 @@ fbq('track', 'PageView');
       document.getElementById('formFields').style.display = 'none';
       document.getElementById('formSuccess').style.display = 'block';
       // події для рекламних кабінетів (спрацюють, якщо на сайті підключено GA4/Meta Pixel/GTM)
-      try { window.dataLayer && window.dataLayer.push({ event: 'lead_submit' }); } catch(_) {}
+      // для GTM: тригер "Користувацька подія" lead_submit; у події є джерело, щоб передавати його в теги
+      try {
+        const p = buildLeadPayload(form);
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
+          event: 'lead_submit', form_name: 'investor_application',
+          utm_source: p.utm.source, utm_medium: p.utm.medium, utm_campaign: p.utm.campaign,
+          utm_content: p.utm.content, utm_term: p.utm.term,
+          gclid: p.click_ids.gclid, fbclid: p.click_ids.fbclid
+        });
+      } catch(_) {}
       try { window.fbq && window.fbq('track', 'Lead'); } catch(_) {}
       try { window.gtag && window.gtag('event', 'generate_lead'); } catch(_) {}
     };
